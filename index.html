@@ -31,20 +31,21 @@
 
     <!-- Navbar -->
     <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-netflix-dark/95 backdrop-blur-md shadow-lg border-b border-white/10">
-        <div class="max-w-[1800px] mx-auto px-4 sm:px-8 h-16 flex items-center gap-4">
-            <a class="flex-shrink-0" href="#">
-                <!-- Updated Name to Sameer Movie -->
-                <span class="text-netflix-red font-black text-2xl sm:text-3xl tracking-wider select-none">Sameer<span class="text-white"> Movie</span></span>
-            </a>
-            <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
-                <li><a class="hover:text-white transition-colors text-white font-semibold" href="#">Home</a></li>
-                <li><a class="hover:text-white transition-colors" href="#">Movies</a></li>
-                <li><a class="hover:text-white transition-colors" href="#">Web Series</a></li>
-                <li><a class="hover:text-white transition-colors" href="#">Bollywood</a></li>
-                <li><a class="hover:text-white transition-colors" href="#">South Indian</a></li>
-            </ul>
-            <div class="flex items-center gap-3 ml-auto">
-                <button class="bg-netflix-red hover:bg-red-700 text-white px-4 py-1.5 rounded text-xs sm:text-sm font-bold transition">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-8">
+                <a class="flex-shrink-0 cursor-pointer" onclick="filterCategory('All')">
+                    <span class="text-netflix-red font-black text-2xl sm:text-3xl tracking-wider select-none">Sameer<span class="text-white"> Movie</span></span>
+                </a>
+                <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
+                    <li><a class="hover:text-white transition-colors text-white font-semibold cursor-pointer" onclick="filterCategory('All')">Home</a></li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" onclick="filterCategory('Movies')">Movies</a></li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" onclick="filterCategory('Series')">Web Series</a></li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" onclick="filterCategory('Bollywood')">Bollywood</a></li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" onclick="filterCategory('South Indian')">South Indian</a></li>
+                </ul>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="alert('Sameer Movie App is coming soon for Android & iOS!')" class="bg-netflix-red hover:bg-red-700 text-white px-4 py-1.5 rounded text-xs sm:text-sm font-bold transition">
                     Download App
                 </button>
             </div>
@@ -72,66 +73,137 @@
                     <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 line-clamp-3">A man who walks the spirit world and a court lady who hears the dead enter the East Palace by the king's orders — can they unravel its dark secrets?</p>
                     
                     <div class="flex items-center gap-3">
-                        <button class="flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-md hover:bg-white/90 transition text-sm sm:text-base">
+                        <button onclick="handlePlay('The East Palace')" class="flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-md hover:bg-white/90 transition text-sm sm:text-base cursor-pointer">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play
                         </button>
-                        <!-- Enabled Download Banner Button with Function Trigger -->
-                        <button onclick="handleDownload('The East Palace')" class="flex items-center gap-2 bg-blue-600 text-white font-semibold px-5 py-3 rounded-md hover:bg-blue-500 transition text-sm sm:text-base shadow-lg">
+                        <button onclick="handleDownload('The East Palace')" class="flex items-center gap-2 bg-blue-600 text-white font-semibold px-5 py-3 rounded-md hover:bg-blue-500 transition text-sm sm:text-base shadow-lg cursor-pointer">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg> Download
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Trending Section with Active Download Triggers -->
+            <!-- Movies Section / Grid -->
             <section class="px-4 sm:px-8 lg:px-12 my-8">
-                <h2 class="text-white font-bold text-lg sm:text-xl mb-4">Trending Now</h2>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="section-title" class="text-white font-bold text-lg sm:text-xl">Trending Now</h2>
+                    <span id="active-filter-badge" class="text-xs text-gray-400 bg-white/10 px-3 py-1 rounded-full">Showing All</span>
+                </div>
                 
-                <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-4">
+                <div id="movies-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
                     
-                    <!-- Card Item 1 -->
-                    <div class="flex-shrink-0 w-36 sm:w-40 md:w-44 group relative">
-                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-md">
+                    <!-- Card 1 -->
+                    <div class="movie-card group relative cursor-pointer" data-category="Series">
+                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-lg">
                             <img src="https://image.tmdb.org/t/p/w500/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg" alt="Game of Thrones" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            
-                            <!-- Hover Overlay with Download Option Enabled -->
                             <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
                                 <div class="flex justify-between items-start">
                                     <span class="bg-netflix-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded">SERIES</span>
                                     <span class="text-yellow-400 text-xs font-semibold">★ 8.5</span>
                                 </div>
                                 <div class="flex flex-col gap-1.5">
-                                    <button class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
-                                    <button onclick="handleDownload('Game of Thrones')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg> Download
-                                    </button>
+                                    <button onclick="handlePlay('Game of Thrones')" class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
+                                    <button onclick="handleDownload('Game of Thrones')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">Download</button>
                                 </div>
                             </div>
                         </div>
                         <p class="mt-2 text-xs font-medium text-gray-300 truncate">Game of Thrones</p>
-                        <p class="text-[10px] text-gray-500">2011</p>
+                        <p class="text-[10px] text-gray-500">2011 • Series</p>
                     </div>
 
-                    <!-- Card Item 2 -->
-                    <div class="flex-shrink-0 w-36 sm:w-40 md:w-44 group relative">
-                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-md">
+                    <!-- Card 2 -->
+                    <div class="movie-card group relative cursor-pointer" data-category="Series">
+                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-lg">
                             <img src="https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg" alt="Money Heist" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            
                             <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
                                 <div class="flex justify-between items-start">
                                     <span class="bg-netflix-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded">SERIES</span>
                                     <span class="text-yellow-400 text-xs font-semibold">★ 8.2</span>
                                 </div>
                                 <div class="flex flex-col gap-1.5">
-                                    <button class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
-                                    <button onclick="handleDownload('Money Heist')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg> Download
-                                    </button>
+                                    <button onclick="handlePlay('Money Heist')" class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
+                                    <button onclick="handleDownload('Money Heist')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">Download</button>
                                 </div>
                             </div>
                         </div>
                         <p class="mt-2 text-xs font-medium text-gray-300 truncate">Money Heist</p>
-                        <p class="text-[10px] text-gray-500">2017</p>
+                        <p class="text-[10px] text-gray-500">2017 • Series</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="movie-card group relative cursor-pointer" data-category="Bollywood">
+                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-lg">
+                            <img src="https://image.tmdb.org/t/p/w500/pFlaoHW4glnDpxrSDiyl2lU2D1A.jpg" alt="Pathaan" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
+                                <div class="flex justify-between items-start">
+                                    <span class="bg-netflix-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded">MOVIE</span>
+                                    <span class="text-yellow-400 text-xs font-semibold">★ 7.2</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <button onclick="handlePlay('Pathaan')" class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
+                                    <button onclick="handleDownload('Pathaan')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">Download</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-300 truncate">Pathaan</p>
+                        <p class="text-[10px] text-gray-500">2023 • Bollywood</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="movie-card group relative cursor-pointer" data-category="South Indian">
+                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-lg">
+                            <img src="https://image.tmdb.org/t/p/w500/9kqun5XmuG4WqEw1J448rFz0k0o.jpg" alt="KGF Chapter 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
+                                <div class="flex justify-between items-start">
+                                    <span class="bg-netflix-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded">MOVIE</span>
+                                    <span class="text-yellow-400 text-xs font-semibold">★ 8.4</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <button onclick="handlePlay('KGF Chapter 2')" class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
+                                    <button onclick="handleDownload('KGF Chapter 2')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">Download</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-300 truncate">KGF Chapter 2</p>
+                        <p class="text-[10px] text-gray-500">2022 • South Indian</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="movie-card group relative cursor-pointer" data-category="Movies">
+                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-lg">
+                            <img src="https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg" alt="The Dark Knight" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
+                                <div class="flex justify-between items-start">
+                                    <span class="bg-netflix-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded">MOVIE</span>
+                                    <span class="text-yellow-400 text-xs font-semibold">★ 9.0</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <button onclick="handlePlay('The Dark Knight')" class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
+                                    <button onclick="handleDownload('The Dark Knight')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">Download</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-300 truncate">The Dark Knight</p>
+                        <p class="text-[10px] text-gray-500">2008 • Movies</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="movie-card group relative cursor-pointer" data-category="Bollywood">
+                        <div class="relative rounded-md overflow-hidden aspect-[2/3] bg-gray-800 shadow-lg">
+                            <img src="https://image.tmdb.org/t/p/w500/vQZXqOypReBv7C0W2W3aH8H69k5.jpg" alt="Jawan" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-3">
+                                <div class="flex justify-between items-start">
+                                    <span class="bg-netflix-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded">MOVIE</span>
+                                    <span class="text-yellow-400 text-xs font-semibold">★ 7.5</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <button onclick="handlePlay('Jawan')" class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
+                                    <button onclick="handleDownload('Jawan')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">Download</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-300 truncate">Jawan</p>
+                        <p class="text-[10px] text-gray-500">2023 • Bollywood</p>
                     </div>
 
                 </div>
@@ -139,14 +211,32 @@
         </main>
     </div>
 
-    <!-- Fully Enabled Download Handler Script -->
+    <!-- Interactive Script for Filtering & Play/Download Actions -->
     <script>
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('.movie-card');
+            const badge = document.getElementById('active-filter-badge');
+            const title = document.getElementById('section-title');
+
+            badge.innerText = category === 'All' ? 'Showing All' : 'Category: ' + category;
+            title.innerText = category === 'All' ? 'Trending Now' : category + ' Collection';
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'All' || cardCat === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function handlePlay(movieName) {
+            alert("▶ Now Playing: " + movieName + " on Sameer Movie.");
+        }
+
         function handleDownload(movieName) {
-            // Aap yahan apna download link ya redirect logic laga sakte hain
-            alert("Download initiated for: " + movieName);
-            
-            // Example redirection ya file download trigger karne ke liye:
-            // window.location.href = "your-download-link-here";
+            alert("⬇ Preparing direct download link for: " + movieName);
         }
     </script>
 </body>
