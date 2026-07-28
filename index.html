@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YupFlix Clone – Watch & Download Bollywood, Web Series & More</title>
+    <title>Sameer Movie – Watch & Download Bollywood, Web Series & More</title>
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -31,7 +33,8 @@
     <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-netflix-dark/95 backdrop-blur-md shadow-lg border-b border-white/10">
         <div class="max-w-[1800px] mx-auto px-4 sm:px-8 h-16 flex items-center gap-4">
             <a class="flex-shrink-0" href="#">
-                <span class="text-netflix-red font-black text-2xl sm:text-3xl tracking-wider select-none">Yup<span class="text-white">Flix</span></span>
+                <!-- Updated Name to Sameer Movie -->
+                <span class="text-netflix-red font-black text-2xl sm:text-3xl tracking-wider select-none">Sameer<span class="text-white"> Movie</span></span>
             </a>
             <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
                 <li><a class="hover:text-white transition-colors text-white font-semibold" href="#">Home</a></li>
@@ -72,10 +75,10 @@
                         <button class="flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-md hover:bg-white/90 transition text-sm sm:text-base">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play
                         </button>
-                        <!-- Enabled Download Banner Button -->
-                        <a href="#download-link" onclick="alert('Starting download for The East Palace...');" class="flex items-center gap-2 bg-blue-600 text-white font-semibold px-5 py-3 rounded-md hover:bg-blue-500 transition text-sm sm:text-base shadow-lg">
+                        <!-- Enabled Download Banner Button with Function Trigger -->
+                        <button onclick="handleDownload('The East Palace')" class="flex items-center gap-2 bg-blue-600 text-white font-semibold px-5 py-3 rounded-md hover:bg-blue-500 transition text-sm sm:text-base shadow-lg">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg> Download
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -123,7 +126,8 @@
                                     <button class="w-full bg-white text-black text-xs font-bold py-1.5 rounded hover:bg-gray-200 transition">Play</button>
                                     <button onclick="handleDownload('Money Heist')" class="w-full bg-blue-600 text-white text-xs font-bold py-1.5 rounded hover:bg-blue-500 transition flex items-center justify-center gap-1">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg> Download
-        </div>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         <p class="mt-2 text-xs font-medium text-gray-300 truncate">Money Heist</p>
@@ -135,10 +139,14 @@
         </main>
     </div>
 
-    <!-- Download Handler Script -->
+    <!-- Fully Enabled Download Handler Script -->
     <script>
         function handleDownload(movieName) {
+            // Aap yahan apna download link ya redirect logic laga sakte hain
             alert("Download initiated for: " + movieName);
+            
+            // Example redirection ya file download trigger karne ke liye:
+            // window.location.href = "your-download-link-here";
         }
     </script>
 </body>
